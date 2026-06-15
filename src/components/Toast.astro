@@ -1,0 +1,25 @@
+<div class="toast" id="toast"></div>
+
+<script>
+  const toastEl = document.getElementById('toast');
+  let toastT: ReturnType<typeof setTimeout>;
+
+  function showToast(msg: string) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove('show'), 3200);
+  }
+
+  // Delegated handler: any element with data-toast="message" shows a toast on click.
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement)?.closest('[data-toast]') as HTMLElement | null;
+    if (target) {
+      showToast(target.dataset.toast || '');
+    }
+  });
+
+  // Expose for inline use (e.g. newsletter form)
+  (window as any).showToast = showToast;
+</script>

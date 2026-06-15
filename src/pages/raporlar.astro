@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { REPORTS } from '../data/raporlar.js';
+---
+
+<Layout
+  title="Raporlar · Post Quantum Türkiye"
+  description="Türkiye'nin post-kuantum kriptografi hazırlığı ve NIST PQC standartlarının teknik karşılaştırması üzerine analiz raporları."
+  catbar="raporlar"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker-mono">// RAPORLAR</div>
+      <h2>Analiz raporları ve teknik kılavuzlar</h2>
+      <p>Post-kuantum kriptografiye geçiş için hazırlık durumu, risk analizleri ve standart karşılaştırmaları üzerine kapsamlı raporlar.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="report-grid">
+        {REPORTS.map((r) => (
+          <div class="report-card reveal" data-toast="Rapor PDF'i yakında yayımlanacak">
+            <div class="report-icon" aria-hidden="true">{r.icon}</div>
+            <div>
+              <span class="chip chip-gray">{r.type}</span>
+              <h3>{r.title}</h3>
+              <p>{r.desc}</p>
+              <div class="meta">{r.date}</div>
+            </div>
+            <span class="btn btn-ghost btn-sm">İndir</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

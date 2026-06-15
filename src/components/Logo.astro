@@ -1,0 +1,27 @@
+---
+import QuantumWave from './QuantumWave.astro';
+
+interface Props {
+  size?: 'header' | 'footer';
+}
+
+const { size = 'header' } = Astro.props;
+const dims = size === 'header' ? { width: 56, height: 34 } : { width: 46, height: 28 };
+---
+
+<a href="/" class="logo" aria-label="Post Quantum Türkiye - Ana sayfa">
+  <QuantumWave
+    width={dims.width}
+    height={dims.height}
+    viewBox="0 0 104 80"
+    pathD="M6 40 Q 13 22 20 40 T 34 40 T 48 40"
+    strokeWidth={4.5}
+    waveDuration={1.6}
+    circles={[
+      { cx: 62, cy: 40, r: 5, fill: '#0E7490' },
+      { cx: 78, cy: 40, r: 5, fill: '#0E7490', delay: 0.4 },
+      { cx: 94, cy: 40, r: 5, fill: '#22D3EE', delay: 0.8 },
+    ]}
+  />
+  <span class="logo-word">Post<span class="q">Quantum</span>Türkiye</span>
+</a>

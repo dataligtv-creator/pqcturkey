@@ -1,0 +1,55 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../data/site.js';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div style="margin-bottom:12px">
+          <Logo size="footer" />
+        </div>
+        <p class="foot-desc">Türkiye'nin kuantum sonrası kriptografi bilgi merkezi. Kuantum-güvenli bir geleceğe geçiş için bağımsız kaynak.</p>
+        <div class="foot-social">
+          <a href={SITE.social.x} target="_blank" rel="noopener">𝕏 Twitter</a>
+          <a href={SITE.social.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={SITE.social.youtube} target="_blank" rel="noopener">YouTube</a>
+          <a href={SITE.social.github} target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div>
+        <h5>İçerik</h5>
+        <ul>
+          <li><a href="/blog">Blog &amp; Makaleler</a></li>
+          <li><a href="/raporlar">Raporlar</a></li>
+          <li><a href="/nist-standartlari">NIST Standartları</a></li>
+          <li><a href="/duzenlemeler">Ülke Düzenlemeleri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Ekosistem</h5>
+        <ul>
+          <li><a href="/uygulamalar">PQC Uygulamaları</a></li>
+          <li><a href="https://pqcnow.com" target="_blank" rel="noopener">Sertifika Otoritesi ↗</a></li>
+          <li><a href="https://sign.pqcnow.com" target="_blank" rel="noopener">PQC eİmza ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Kurumsal</h5>
+        <ul>
+          <li><a data-toast="Hakkımızda sayfası yakında">Hakkımızda</a></li>
+          <li><a data-toast="İletişim sayfası yakında">İletişim</a></li>
+          <li><a data-toast="Kayıt sayfası — backend gerekli">Yazar Ol</a></li>
+          <li><a href="/sitemap-index.xml" target="_blank">Site Haritası</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} Post Quantum Türkiye · Tüm hakları saklıdır.</span>
+      <span class="mono">ML-KEM · ML-DSA · SLH-DSA destekli bir gelecek için</span>
+    </div>
+  </div>
+</footer>

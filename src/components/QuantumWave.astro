@@ -1,0 +1,68 @@
+---
+// Reusable "kuantum dalga" SVG motif: animated sine wave + blinking qubit dots.
+interface Circle {
+  cx: number;
+  cy: number;
+  r: number;
+  fill: string;
+  delay?: number;
+}
+
+interface Props {
+  width: number;
+  height: number;
+  viewBox: string;
+  pathD: string;
+  strokeWidth?: number;
+  strokeColor?: string;
+  waveDuration?: number;
+  dashArray?: string;
+  circles?: Circle[];
+  label?: string;
+  class?: string;
+}
+
+const {
+  width,
+  height,
+  viewBox,
+  pathD,
+  strokeWidth = 4.5,
+  strokeColor = '#0E7490',
+  waveDuration = 1.6,
+  dashArray = '7 4',
+  circles = [],
+  label,
+  class: className,
+} = Astro.props;
+---
+
+<svg
+  width={width}
+  height={height}
+  viewBox={viewBox}
+  fill="none"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  class={className}
+>
+  <path
+    d={pathD}
+    stroke={strokeColor}
+    stroke-width={strokeWidth}
+    fill="none"
+    stroke-linecap="round"
+    stroke-dasharray={dashArray}
+    style={`animation:waveFlow ${waveDuration}s linear infinite`}
+  />
+  {circles.map((c) => (
+    <circle
+      cx={c.cx}
+      cy={c.cy}
+      r={c.r}
+      fill={c.fill}
+      style={`animation:blink 2.4s ease-in-out infinite${c.delay ? `;animation-delay:${c.delay}s` : ''}`}
+    />
+  ))}
+</svg>

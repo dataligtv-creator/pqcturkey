@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1320"/>
+  <path d="M80 340 Q 160 180 240 340 T 400 340 T 560 340" stroke="#0E7490" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="22 16"/>
+  <circle cx="660" cy="340" r="22" fill="#22D3EE"/>
+  <circle cx="760" cy="340" r="22" fill="#22D3EE"/>
+  <circle cx="860" cy="340" r="22" fill="#A5F3FC"/>
+  <text x="80" y="460" font-family="Space Grotesk, Arial, sans-serif" font-size="64" font-weight="600" fill="#FFFFFF">Post<tspan fill="#22D3EE">Quantum</tspan>Türkiye</text>
+  <text x="80" y="510" font-family="Inter, Arial, sans-serif" font-size="28" fill="#94A3B8">Türkiye'nin Kuantum Sonrası Kriptografi Bilgi Merkezi</text>
+</svg>

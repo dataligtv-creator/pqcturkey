@@ -1,0 +1,63 @@
+---
+import Logo from './Logo.astro';
+import { NAV_LINKS } from '../data/site.js';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header>
+  <div class="wrap nav">
+    <Logo size="header" />
+    <nav class="nav-links" aria-label="Ana menü">
+      {NAV_LINKS.map((link) => (
+        <a href={link.href} class={isActive(link.href) ? 'on' : ''}>{link.label}</a>
+      ))}
+    </nav>
+    <div class="nav-auth">
+      <button class="btn-outline" data-toast="Giriş sayfası — backend gerekli">Giriş</button>
+      <button class="btn-cta" data-toast="Kayıt sayfası — backend gerekli">Üye Ol</button>
+    </div>
+    <button class="menu-btn" id="menu-btn" aria-label="Menü" aria-expanded="false">☰</button>
+  </div>
+  <div id="mobile-nav" class="mobile-nav">
+    {NAV_LINKS.map((link) => (
+      <a href={link.href} class={isActive(link.href) ? 'on' : ''}>{link.label}</a>
+    ))}
+  </div>
+</header>
+
+<style>
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 24px 16px;
+    border-top: 1px solid var(--line);
+  }
+  .mobile-nav.open {
+    display: flex;
+  }
+  .mobile-nav a {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    cursor: pointer;
+  }
+  .mobile-nav a:hover,
+  .mobile-nav a.on {
+    background: var(--cyan-wash);
+    color: var(--cyan);
+  }
+</style>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  menuBtn?.addEventListener('click', () => {
+    const open = mobileNav?.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

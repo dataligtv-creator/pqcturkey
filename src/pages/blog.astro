@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { BLOG, BLOG_CATEGORIES } from '../data/blog.js';
+---
+
+<Layout
+  title="Blog & Makaleler · Post Quantum Türkiye"
+  description="Post-kuantum kriptografi, NIST standartları, kuantum tehditleri ve geçiş stratejileri üzerine teknik makaleler ve analizler."
+  catbar="blog"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker-mono">// BLOG & MAKALELER</div>
+      <h2>Kuantum sonrası kriptografi üzerine teknik analizler</h2>
+      <p>NIST standartları, geçiş stratejileri, güvenlik analizleri ve sektörel uygulamalar üzerine derinlemesine yazılar.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="filter-row" id="filter-row">
+        {BLOG_CATEGORIES.map((cat, i) => (
+          <a class={`chip filter-chip${i === 0 ? ' on' : ''}`} data-cat={cat} href="#">{cat}</a>
+        ))}
+      </div>
+      <div class="blog-grid" id="blog-grid">
+        {BLOG.map((post) => (
+          <a class="blog-card reveal" data-cat={post.cat} href={`/blog/${post.slug}`} style="color:inherit;text-decoration:none">
+            <div class="blog-card-img" aria-hidden="true">
+              <svg width="64" height="40" viewBox="0 0 64 40" fill="none">
+                <path d="M4 20 Q 10 6 16 20 T 28 20 T 40 20" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="6 4" />
+                <circle cx="52" cy="20" r="5" fill="#22D3EE" />
+              </svg>
+            </div>
+            <div class="blog-card-body">
+              <span class="chip">{post.cat}</span>
+              <h3>{post.title}</h3>
+              <p>{post.desc}</p>
+              <div class="meta">
+                <span>{post.author}</span>
+                <span>·</span>
+                <time datetime={post.isoDate}>{post.date}</time>
+                <span>·</span>
+                <span>{post.read}</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const filterRow = document.getElementById('filter-row');
+  const cards = document.querySelectorAll<HTMLElement>('#blog-grid .blog-card');
+
+  filterRow?.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement)?.closest('.filter-chip') as HTMLElement | null;
+    if (!target) return;
+    e.preventDefault();
+
+    filterRow.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('on'));
+    target.classList.add('on');
+
+    const cat = target.dataset.cat;
+    cards.forEach((card) => {
+      const show = cat === 'Tümü' || card.dataset.cat === cat;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+</script>

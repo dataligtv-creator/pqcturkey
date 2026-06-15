@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { NIST_DATA } from '../data/nist.js';
+---
+
+<Layout
+  title="NIST Post-Kuantum Kriptografi Standartları · Post Quantum Türkiye"
+  description="FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), FIPS 206 (FN-DSA) ve HQC: NIST'in post-kuantum kriptografi standartları hakkında detaylı bilgi."
+  catbar="nist"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker-mono">// NIST STANDARTLARI</div>
+      <h2>Post-kuantum kriptografi standartları</h2>
+      <p>NIST'in 2016'da başlattığı standardizasyon sürecinin sonuçları: kuantum-dirençli anahtar kapsülleme ve dijital imza algoritmaları.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="nist-page-grid">
+        {NIST_DATA.map((n) => (
+          <a class="nist-full reveal" href={n.nistUrl} target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+            <div class="fips-big">
+              FIPS
+              <strong>{n.fips}</strong>
+            </div>
+            <div>
+              <span class={n.chipClass}>{n.status}</span>
+              <h3>{n.name} — {n.type}</h3>
+              <p>{n.desc}</p>
+              <div class="level-tags">
+                {n.levels.map((l) => (
+                  <span class="tech-tag">{l}</span>
+                ))}
+              </div>
+            </div>
+            <div class="actions">
+              <span class="btn btn-ghost btn-sm">NIST ↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

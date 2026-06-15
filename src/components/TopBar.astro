@@ -1,0 +1,24 @@
+---
+import { TICKER_ITEMS } from '../data/site.js';
+---
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="date mono" id="today-date"></span>
+    <div class="ticker" aria-label="Son dakika">
+      <div class="ticker-track">
+        {TICKER_ITEMS.map((item) => <span>{item}</span>)}
+        {TICKER_ITEMS.map((item) => <span>{item}</span>)}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const months = ['OCA', 'ŞUB', 'MAR', 'NİS', 'MAY', 'HAZ', 'TEM', 'AĞU', 'EYL', 'EKİ', 'KAS', 'ARA'];
+  const d = new Date();
+  const el = document.getElementById('today-date');
+  if (el) {
+    el.textContent = `${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()} · İSTANBUL`;
+  }
+</script>

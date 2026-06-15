@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import QuantumWave from '../../components/QuantumWave.astro';
+import { BLOG } from '../../data/blog.js';
+import { SITE } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return BLOG.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: post.title,
+  description: post.desc,
+  datePublished: post.isoDate,
+  dateModified: post.isoDate,
+  author: {
+    '@type': 'Person',
+    name: post.author,
+    sameAs: Object.values(SITE.social),
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.url}/img/pqt-logo.svg`,
+    },
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}/blog/${post.slug}`,
+  },
+  articleSection: post.cat,
+};
+---
+
+<Layout
+  title={`${post.title} · Post Quantum Türkiye`}
+  description={post.desc}
+  catbar="blog"
+  jsonLd={[articleJsonLd]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker-mono">// {post.cat.toUpperCase()}</div>
+      <h2>{post.title}</h2>
+      <p>{post.desc}</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <article itemscope itemtype="https://schema.org/TechArticle">
+        <div class="article-hero">
+          <QuantumWave
+            width={260}
+            height={100}
+            viewBox="0 0 260 100"
+            pathD="M14 50 Q 32 16 50 50 T 86 50 T 122 50"
+            strokeWidth={5}
+            waveDuration={2.4}
+            dashArray="10 7"
+            label="Kuantum dalga animasyonu"
+            circles={[
+              { cx: 154, cy: 50, r: 8, fill: '#22D3EE' },
+              { cx: 190, cy: 50, r: 8, fill: '#22D3EE', delay: 0.4 },
+              { cx: 226, cy: 50, r: 8, fill: '#A5F3FC', delay: 0.8 },
+            ]}
+          />
+        </div>
+
+        <footer class="byline" itemprop="author" itemscope itemtype="https://schema.org/Person" style="margin-bottom:24px">
+          <span class="avatar" aria-hidden="true">SN</span>
+          <span><strong itemprop="name">{post.author}</strong> · <time itemprop="datePublished" datetime={post.isoDate}>{post.date}</time> · {post.read} okuma</span>
+        </footer>
+
+        <div class="article-body" itemprop="articleBody">
+          {post.body.map((block) =>
+            'h' in block ? <h2>{block.h}</h2> : <p>{block.p}</p>
+          )}
+        </div>
+      </article>
+
+      <div style="margin-top:32px">
+        <a class="btn btn-ghost" href="/blog">← Tüm Yazılar</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,29 @@
+---
+import { CATBARS } from '../data/site.js';
+
+interface Props {
+  page?: keyof typeof CATBARS;
+}
+
+const { page = 'home' } = Astro.props;
+const items = CATBARS[page] ?? CATBARS.home;
+---
+
+<div class="catbar">
+  <div class="wrap catbar-inner">
+    {items.map((label, i) => (
+      <a class={i === 0 ? 'on' : ''}>{label}</a>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.catbar-inner').forEach((bar) => {
+    bar.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        bar.querySelectorAll('a').forEach((b) => b.classList.remove('on'));
+        a.classList.add('on');
+      });
+    });
+  });
+</script>

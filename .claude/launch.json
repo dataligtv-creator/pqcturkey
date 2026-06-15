@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "postquantumturkiye-dev",
+      "runtimeExecutable": "C:\\pinokio\\bin\\miniconda\\npm.cmd",
+      "runtimeArgs": ["run", "dev"],
+      "port": 4322
+    }
+  ]
+}

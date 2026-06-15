@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { REG_DATA } from '../data/duzenlemeler.js';
+---
+
+<Layout
+  title="Ülke Düzenlemeleri · Post Quantum Türkiye"
+  description="Türkiye, Almanya, ABD ve AB'de post-kuantum kriptografi geçişine yönelik yasalar, yönergeler ve resmî tavsiyeler."
+  catbar="duzenlemeler"
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="kicker-mono">// ÜLKE DÜZENLEMELERİ</div>
+      <h2>Post-kuantum geçişine yönelik düzenlemeler</h2>
+      <p>Dünya çapında hükümetler ve düzenleyici kurumların kuantum-güvenli kriptografiye geçiş için yayımladığı yasa, yönerge ve tavsiyeler.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      {REG_DATA.map((group) => (
+        <div class="country-group reveal">
+          <h3>{group.country} {group.name}</h3>
+          <div class="reg-cards">
+            {group.items.map((item) => (
+              <a class="reg-card" href={item.url} target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+                <div>
+                  <span class="chip chip-gray">{item.type}{item.date ? ` · ${item.date}` : ''}</span>
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                  <span class="org">{item.org}</span>
+                </div>
+                <span class="btn btn-ghost btn-sm">Kaynak ↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /giris
+Disallow: /uye-ol
+Disallow: /yazar-ol
+
+Sitemap: https://postquantumturkiye.com/sitemap-index.xml
